@@ -64,14 +64,12 @@ em{color:var(--sage);font-style:italic}
 .projects[data-view=grid]{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(40px,4.6vw,90px) var(--gap)}
 .card{display:block;min-width:0}
 [data-view=grid] .card{grid-column:span 2}
-[data-view=grid] .card:nth-child(n+7){grid-column:span 3}
 .card-visual{position:relative;overflow:hidden;background:#e8e7e1;isolation:isolate}
 .card img{width:100%;height:100%;transition:transform .75s cubic-bezier(.22,.61,.36,1);object-fit:cover}
 [data-view=grid] .card-visual{aspect-ratio:1.35}
-[data-view=grid] .card:nth-child(n+7) .card-visual{aspect-ratio:1.725}
 .card:nth-child(1) .cover{object-position:32% center}
-.card:nth-child(5) .cover{object-position:39% center}
-.card:nth-child(6) .cover{object-position:65% center}
+.card:nth-child(6) .cover{object-position:39% center}
+.card:nth-child(7) .cover{object-position:65% center}
 [data-view=grid] .card-info{padding-top:1.25rem}
 .card h3{font-size:clamp(1.65rem,2.1vw,2.9rem);letter-spacing:-.044em;transition:color .25s}
 .card p,figcaption{color:var(--quiet);font-size:clamp(.92rem,1.04vw,1.16rem);line-height:1.5}
@@ -227,7 +225,8 @@ html:has(.viewer[open]){overflow:hidden}
  .work{padding-top:40px}
  .work-head h2,.about h2,.foot h2{font-size:clamp(2.15rem,6.35vw,3rem)}
  [data-view=grid] .card{grid-column:span 3}
- [data-view=grid] .card:nth-child(n+7) .card-visual{aspect-ratio:1.35}
+ [data-view=grid] .card:last-child{grid-column:1/-1}
+ [data-view=grid] .card:last-child .card-visual{aspect-ratio:2.1}
  .views{gap:1rem;margin-top:.32rem}
  .views button{font-size:.88rem}
  [data-view=grid] .card-info{padding-top:1rem}
@@ -265,7 +264,7 @@ html:has(.viewer[open]){overflow:hidden}
  .views button[aria-pressed=false]{color:#737e78}
  .projects[data-view=grid]{display:block}
  [data-view=grid] .card+.card{margin-top:2.4rem}
- [data-view=grid] .card-visual,[data-view=grid] .card:nth-child(n+7) .card-visual{aspect-ratio:1.43}
+ [data-view=grid] .card-visual,[data-view=grid] .card:last-child .card-visual{aspect-ratio:1.43}
  .card h3{font-size:1.78rem}
  .card p{font-size:.95rem}
  [data-view=index] .card{display:flex;flex-direction:column;align-items:stretch;gap:1.25rem;padding:2rem 0}
@@ -429,4 +428,84 @@ html:has(.viewer[open]){overflow:hidden}
 @media(prefers-reduced-motion:reduce){
  .motion .identity,.motion .hero .clouds{transform:none!important;translate:none!important;opacity:1!important}
  .rail,.projects[data-view=gallery]{scroll-behavior:auto!important}
+}
+
+/* Kenilworth Park */
+.sensory-landscapes .summary h1{font-size:clamp(3rem,5.7vw,7.6rem)}
+.sensory-landscapes dl>div{grid-template-columns:max(5.5em,25%) minmax(0,1fr)}
+.sensory-landscapes .plates{max-width:1170px;margin-inline:auto}
+.sensory-landscapes .plates img{mix-blend-mode:multiply}
+.sensory-landscapes .start-park-plan{max-width:1340px}
+.sensory-landscapes .start-park-aerial{max-width:790px}
+.sensory-landscapes .start-park-section{max-width:1010px}
+.sensory-landscapes .start-park-cascade{grid-template-columns:35fr 65fr}
+.sensory-landscapes .start-park-cascade figure:first-child{max-width:390px;justify-self:center}
+.sensory-landscapes .start-park-cascade figure:last-child{max-width:630px;justify-self:center}
+.sensory-landscapes .start-park-swale{max-width:990px}
+@media(max-width:900px){
+ .sensory-landscapes .summary h1{font-size:6.2vw}
+}
+@media(max-width:760px){
+ .sensory-landscapes .summary h1{font-size:clamp(2.6rem,8.4vw,3.8rem)}
+}
+@media(max-width:540px){
+ .sensory-landscapes .start-park-cascade{grid-template-columns:1fr}
+ .sensory-landscapes .start-park-cascade figure:first-child{max-width:82%}
+}
+
+/* The numbered legends and plan points share one active view per garden. */
+#activities{max-width:1290px;margin:0 auto clamp(48px,6vw,110px)}
+.activity-plan{display:grid;grid-template-columns:25fr minmax(12.8rem,19fr) 51fr;grid-template-areas:"title title title" "map key scene";align-items:center;gap:1.65rem 3%;border-top:1px solid var(--edge);padding-top:1.75rem;scroll-margin:2rem}
+.activity-plan+.activity-plan{margin-top:clamp(50px,5vw,90px)}
+.activity-plan header{grid-area:title;display:flex;align-items:baseline;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+.activity-plan h3{font-size:clamp(1.85rem,2.55vw,3rem)}
+.activity-plan header p{font-size:.94rem;color:var(--quiet)}
+.activity-drawing{grid-area:map;width:100%;max-width:360px;justify-self:center}
+.activity-map{position:relative;width:100%;margin:auto}
+.activity-map img{width:100%;mix-blend-mode:multiply}
+.map-point,.activity-key button span{display:grid;place-items:center;width:1.55rem;height:1.55rem;flex:none;border-radius:50%;color:var(--ink);background:var(--white);border:1px solid var(--sage);font-size:.875rem;line-height:1}
+.map-point{position:absolute;transform:translate(-50%,-50%);cursor:pointer;box-shadow:0 2px 5px #17292325;touch-action:manipulation}
+.map-point.selected,.activity-key button[aria-pressed=true] span{background:var(--ink);color:white;border-color:var(--ink)}
+.map-point.selected{outline:3px solid #fff9}
+.activity-key{grid-area:key}
+.activity-key button{display:flex;align-items:center;gap:.65rem;width:100%;min-height:2.85rem;border-top:1px solid var(--edge);font-size:clamp(.94rem,1.15vw,1.06rem);line-height:1.3;text-align:left;padding:.42rem .22rem}
+.activity-key button[aria-pressed=true]{background:#e4ebe4}
+.activity-key button:focus-visible{outline-offset:0}
+.activity-scene{grid-area:scene;min-width:0}
+.activity-scene .plate{aspect-ratio:3/2;background:var(--paper)}
+.activity-scene .plate img{position:absolute;inset:0;height:100%;object-fit:cover;opacity:0}
+.activity-scene .plate img[aria-hidden=false]{opacity:1}
+.activity-scene figcaption{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.2rem .6rem;color:var(--ink);margin-top:.65rem;font-size:1rem}
+.activity-scene small{font-size:.83rem;color:var(--quiet)}
+@media(prefers-reduced-motion:no-preference){
+ .activity-scene .plate img{transition:opacity .24s ease}
+ .activity-key button,.map-point{transition:background .18s,color .18s}
+}
+@media(max-width:1050px){
+ .activity-plan{grid-template-columns:35fr 60fr;grid-template-areas:"title title" "map scene" "key key";gap:1.35rem 4%}
+ .activity-key{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:1rem}
+}
+@media(max-width:780px){
+ .activity-key{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .activity-key button{min-height:3rem}
+}
+@media(max-width:680px){
+ .activity-plan{grid-template-columns:100%;grid-template-areas:"title" "map" "scene" "key";gap:1rem}
+ .activity-map{max-width:265px}
+ .activity-key{column-gap:.55rem}
+ .activity-key button{gap:.4rem;font-size:.9rem;padding:.4rem .1rem}
+ .activity-scene figcaption{font-size:.94rem}
+ .activity-plan header{display:block}
+ .activity-plan header p{margin-top:.5rem}
+}
+
+/* Keep the full studio legend in the enlarged plan only. */
+#garden{max-width:1290px;margin-inline:auto}
+#garden .activity-map img{clip-path:polygon(0 0,100% 0,100% 100%,24.2% 100%,24.2% 77%,0 77%)}
+.garden-originals{display:flex;justify-content:center;gap:0 1rem;flex-wrap:wrap;margin-top:.35rem}
+.garden-originals .plate{display:inline-flex;align-items:center;gap:.32rem;min-height:44px;font-size:.875rem;color:var(--sage)}
+.garden-originals .plate:hover{text-decoration:underline;text-underline-offset:.28em}
+@media(max-width:680px){
+ #garden .activity-map{max-width:320px}
+ .garden-originals{margin-top:0}
 }
